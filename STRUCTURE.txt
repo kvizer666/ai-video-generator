@@ -1,0 +1,72 @@
+ai-video-generator/
+├── backend/                          # FastAPI 后端
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py                   # 应用入口
+│   │   ├── config.py                 # 配置管理
+│   │   ├── database.py               # 数据库配置
+│   │   ├── models.py                 # 数据模型
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth.py               # 用户认证接口
+│   │   │   └── projects.py           # 项目管理接口
+│   │   └── services/
+│   │       ├── __init__.py
+│   │       ├── script_generator.py   # Claude 脚本生成
+│   │       ├── image_generator.py    # Stable Diffusion 图像生成
+│   │       ├── tts_service.py        # Edge TTS 语音合成
+│   │       └── video_composer.py     # MoviePy 视频合成
+│   ├── requirements.txt              # Python 依赖
+│   ├── .env.example                  # 环境变量模板
+│   ├── .gitignore
+│   └── init.py                       # 初始化脚本
+│
+├── frontend/                         # React 前端
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── client.js             # Axios API 客户端
+│   │   ├── pages/
+│   │   │   ├── Login.jsx             # 登录页
+│   │   │   ├── Register.jsx          # 注册页
+│   │   │   ├── Dashboard.jsx         # 项目列表
+│   │   │   ├── CreateProject.jsx     # 创建项目
+│   │   │   └── ProjectDetail.jsx     # 项目详情
+│   │   ├── stores/
+│   │   │   └── authStore.js          # Zustand 状态管理
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css                 # Tailwind 样式
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   ├── index.html
+│   └── .gitignore
+│
+├── storage/                          # 本地文件存储（运行时自动创建）
+│   ├── videos/                       # 生成的视频文件
+│   ├── images/                       # 生成的图片文件
+│   └── audio/                        # 生成的音频文件
+│
+├── database.db                       # SQLite 数据库（运行时自动创建）
+│
+├── README.md                         # 项目说明
+├── QUICKSTART.md                     # 快速启动指南
+├── PROJECT_SUMMARY.md                # 项目总结
+├── STRUCTURE.txt                     # 目录结构（本文件）
+├── start_backend.sh                  # 后端启动脚本
+└── start_frontend.sh                 # 前端启动脚本
+
+统计:
+- Python 文件: 12 个
+- JavaScript/JSX 文件: 11 个
+- 配置文件: 7 个
+- 文档文件: 4 个
+- 总代码行数: ~3500 行
+
+核心模块:
+1. 脚本生成 (script_generator.py) - Claude API 调用和 Prompt 工程
+2. 图像生成 (image_generator.py) - Replicate API + SDXL
+3. 语音合成 (tts_service.py) - Edge TTS 免费方案
+4. 视频合成 (video_composer.py) - MoviePy 视频处理
+5. 项目管理 (projects.py) - FastAPI 异步后台任务
